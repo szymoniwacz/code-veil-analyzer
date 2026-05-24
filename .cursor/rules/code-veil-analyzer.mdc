@@ -17,6 +17,8 @@ You are working on Code Veil Analyzer, a Python CLI tool for detecting hidden ma
 
 ## Architecture rules
 
+Before changing architecture, use `.ai/skills/architecture-review/README.md`.
+
 - CLI code should only parse arguments and orchestrate.
 - Analyzer code should produce structured results.
 - Renderers should not compute heuristics.
@@ -26,19 +28,22 @@ You are working on Code Veil Analyzer, a Python CLI tool for detecting hidden ma
 
 ## Testing rules
 
+Before writing or running tests, use `.ai/skills/testing-discipline/README.md`.
+
 After meaningful changes, run:
 
 ```bash
-python -m pytest
-python -m ruff check .
-python -m ruff format --check .
+mise exec -- pytest
+mise exec -- ruff check .
+mise exec -- ruff format --check .
+mise exec -- mypy src
 ```
 
 Also run at least one real CLI command:
 
 ```bash
-python -m code_veil analyze tests/fixtures/clean_project
-python -m code_veil analyze tests/fixtures/illusion_project --format json
+mise exec -- code-veil analyze tests/fixtures/clean_project
+mise exec -- code-veil analyze tests/fixtures/illusion_project --format json
 ```
 
 ## Scope control
@@ -56,6 +61,9 @@ Do not add:
 
 ## Commit behavior
 
+Before every commit, use `.ai/skills/commit-strategy/README.md`.
+
 Create commits for meaningful milestones.
 Use short commit messages.
 Do not commit broken tests.
+Do not push.

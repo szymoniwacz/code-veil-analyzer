@@ -1,9 +1,11 @@
 # Architecture
 
-## Proposed package layout
+Before changing layout or boundaries, use `.ai/skills/architecture-review/README.md`.
+
+## Package layout
 
 ```text
-code_veil/
+src/code_veil/
   __init__.py
   __main__.py
   cli.py
@@ -23,6 +25,7 @@ code_veil/
     duplicate_intent.py
     shallow_abstraction.py
     over_fragmentation.py
+    architectural_camouflage.py
   ai/
     __init__.py
     adapter.py
@@ -49,7 +52,7 @@ tests/
 | `analyzer.py` | Coordinate scanner, heuristics, scoring |
 | `heuristics/*` | Detect deterministic maintainability illusion signals |
 | `models.py` | Pydantic models for findings and reports |
-| `scoring.py` | Convert findings/signals into risk score and label |
+| `scoring.py` | Convert findings into risk_score and risk_label |
 | `renderers/text.py` | Human-readable terminal output |
 | `renderers/json.py` | JSON serialization |
 | `ai/*` | Optional validated OpenAI interpretation |
@@ -72,36 +75,13 @@ CLI args
 
 The core report must be fully generated without AI.
 
-AI interpretation can only add a separate optional section:
+AI interpretation adds a separate optional field validated against `schemas/openai-response.schema.json`.
 
-```json
-"ai_interpretation": {
-  "summary": "...",
-  "review_focus": ["..."],
-  "caveats": ["..."]
-}
-```
-
-If AI output is invalid, omit it or mark it as rejected.
+If AI output is invalid, omit it.
 Do not let invalid AI output break normal deterministic analysis.
 
-## Scoring idea
+## Scoring
 
-Risk score 0..100.
+See `context/foundation/scoring.md`.
 
-Example weights:
-
-- fake modularity: up to 25
-- wrapper inflation: up to 20
-- duplicate intent: up to 20
-- shallow abstraction: up to 15
-- over-fragmentation: up to 10
-- architectural camouflage: up to 10
-
-Cap at 100.
-
-Risk labels:
-
-- 0-29 low
-- 30-69 medium
-- 70-100 high
+Risk score 0..100, labels low / medium / high.

@@ -6,6 +6,14 @@ Before OpenAI work, use:
 - `.ai/skills/openai-validation/README.md`
 
 OpenAI is optional.
-It may interpret deterministic evidence.
-It must not override deterministic findings.
-All output must be schema validated.
+Activated only by `--ai`.
+Disabled by default.
+
+It may interpret deterministic evidence only.
+It must not override deterministic findings, score, or label.
+
+All output must validate against `schemas/openai-response.schema.json`.
+
+Tests use fake clients only; no real API calls in pytest.
+
+See `context/contracts/ai-response-contract.md` for failure behavior.

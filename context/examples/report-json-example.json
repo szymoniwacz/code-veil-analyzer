@@ -1,0 +1,39 @@
+{
+  "tool": "code-veil-analyzer",
+  "version": "0.1.0",
+  "analyzed_path": "tests/fixtures/illusion_project",
+  "summary": {
+    "files_analyzed": 12,
+    "files_skipped": 3,
+    "findings_count": 2
+  },
+  "risk_score": 58,
+  "risk_label": "medium",
+  "findings": [
+    {
+      "category": "fake_modularity",
+      "severity": "medium",
+      "confidence": 0.72,
+      "message": "Several modules split orchestration without clear responsibility boundaries.",
+      "evidence": [
+        {
+          "path": "managers/order_manager.py",
+          "detail": "8 of 9 methods delegate without local logic"
+        }
+      ]
+    },
+    {
+      "category": "wrapper_inflation",
+      "severity": "medium",
+      "confidence": 0.68,
+      "message": "Repeated wrapper layers add naming without transformation.",
+      "evidence": [
+        {
+          "path": "wrappers/base_wrapper.py",
+          "detail": "6 one-line delegation methods"
+        }
+      ]
+    }
+  ],
+  "ai_interpretation": null
+}

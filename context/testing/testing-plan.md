@@ -1,17 +1,19 @@
 # Testing Plan
 
+Before writing tests, use `.ai/skills/testing-discipline/README.md`.
+
 ## Test categories
 
 | Area | Tests |
 |---|---|
-| CLI | help, analyze path, JSON flag, output file |
+| CLI | help, analyze path, JSON flag, output file, min-severity |
 | Scanner | ignores `.git`, `.venv`, `node_modules`, binary files |
 | Models | report validation, score range |
 | Scoring | low/medium/high thresholds, cap at 100 |
 | Heuristics | each heuristic has at least one positive fixture |
-| JSON output | valid JSON and stable keys |
+| JSON output | valid JSON against `schemas/analysis-report.schema.json` |
 | Text output | includes score, label, findings |
-| AI optional | no API key handled safely; invalid AI JSON rejected |
+| AI optional | no API key handled safely; invalid AI JSON rejected; fake client only |
 
 ## Fixtures
 
@@ -32,12 +34,13 @@ tests/fixtures/illusion_project/
 The clean fixture should produce low risk.
 The illusion fixture should produce medium or high risk.
 
-## Commands
+## Commands (mise only)
 
 ```bash
-python -m pytest
-python -m ruff check .
-python -m ruff format --check .
-python -m code_veil analyze tests/fixtures/clean_project
-python -m code_veil analyze tests/fixtures/illusion_project --format json
+mise exec -- pytest
+mise exec -- ruff check .
+mise exec -- ruff format --check .
+mise exec -- mypy src
+mise exec -- code-veil analyze tests/fixtures/clean_project
+mise exec -- code-veil analyze tests/fixtures/illusion_project --format json
 ```

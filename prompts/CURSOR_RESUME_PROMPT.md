@@ -2,23 +2,43 @@
 
 Continue implementing Code Veil Analyzer.
 
-First inspect:
+## Inspect first
 
 ```bash
 git status
-git log --oneline --decorate -12
+git log --oneline --decorate -15
 ```
 
-Then inspect project state.
+Inspect project state. Do not assume what is already done.
 
-Do not assume what is already done.
+## Continue from
 
-Continue from the next unfinished milestone in `prompts/MASTER_IMPLEMENTATION_PROMPT.md`.
+Find the next unfinished phase in `prompts/MASTER_IMPLEMENTATION_PROMPT.md`.
+Cross-check `context/foundation/roadmap.md`.
+
+## Rules
+
+Before continuing, read:
+
+- `AGENTS.md`
+- `.cursor/rules/skill-routing.mdc`
+
+At the start of the resumed phase, write:
+
+```text
+Using skills: <from master prompt phase>
+```
 
 Remember:
-- use mise for every Python/test/lint command,
-- keep commits local,
-- do not push,
+
+- use mise for every Python/test/lint/type command,
+- keep commits local; do not push,
 - run tests and lint before committing,
 - commit after meaningful milestones,
-- keep deterministic core as source of truth.
+- keep deterministic core as source of truth,
+- canonical schemas: `schemas/analysis-report.schema.json`, `schemas/openai-response.schema.json`.
+
+## If MVP appears complete
+
+Run `context/foundation/quality-bar.md` checks.
+If all pass, run `prompts/FINAL_SELF_REVIEW_PROMPT.md` (read-only).

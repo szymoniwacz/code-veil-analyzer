@@ -1,6 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "CodeVeilReport",
+  "$id": "https://code-veil-analyzer/context/contracts/report.schema.json",
+  "title": "Code Veil Analysis Report",
+  "description": "Human-facing contract mirror. Canonical copy: schemas/analysis-report.schema.json",
   "type": "object",
   "required": [
     "tool",
@@ -22,7 +24,8 @@
         "files_analyzed": { "type": "integer", "minimum": 0 },
         "files_skipped": { "type": "integer", "minimum": 0 },
         "findings_count": { "type": "integer", "minimum": 0 }
-      }
+      },
+      "additionalProperties": false
     },
     "risk_score": { "type": "integer", "minimum": 0, "maximum": 100 },
     "risk_label": { "enum": ["low", "medium", "high"] },
@@ -53,19 +56,17 @@
               "properties": {
                 "path": { "type": "string" },
                 "detail": { "type": "string" }
-              }
+              },
+              "additionalProperties": false
             }
           }
-        }
+        },
+        "additionalProperties": false
       }
     },
     "ai_interpretation": {
-      "type": ["object", "null"],
-      "properties": {
-        "summary": { "type": "string" },
-        "review_focus": { "type": "array", "items": { "type": "string" } },
-        "caveats": { "type": "array", "items": { "type": "string" } }
-      }
+      "type": ["object", "null"]
     }
-  }
+  },
+  "additionalProperties": false
 }

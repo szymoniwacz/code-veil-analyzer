@@ -3,33 +3,62 @@
 AI is optional.
 The deterministic report is the source of truth.
 
-If `--ai` is implemented, AI must return strict JSON matching this shape:
+Canonical schema: `schemas/openai-response.schema.json`
+
+Activate only with `--ai`.
+Without `OPENAI_API_KEY`, deterministic analysis must still succeed.
+
+## Required JSON shape
 
 ```json
 {
   "summary": "Short interpretation of deterministic findings.",
+  "risk_interpretation": [
+    {
+      "signal_id": "finding-category-or-stable-id",
+      "interpretation": "What a reviewer should consider.",
+      "confidence": "medium"
+    }
+  ],
   "review_focus": [
     "Concrete area a reviewer should inspect."
   ],
-  "caveats": [
+  "uncertainty_notes": [
     "Reason this interpretation may be incomplete."
+  ],
+  "referenced_signal_ids": [
+    "finding-category-or-stable-id"
   ]
 }
 ```
 
-Rules:
+Field rules:
 
-- Do not accept markdown-wrapped JSON unless safely stripped and parsed.
-- Reject invalid JSON.
-- Reject missing fields.
-- Reject wrong types.
-- Reject overconfident claims.
-- Do not let AI invent files not present in deterministic findings.
-- Do not let AI change risk_score or risk_label.
-- Do not persist prompts or raw code.
+- `confidence` in `risk_interpretation` is `"low"`, `"medium"`, or `"high"`.
+- `referenced_signal_ids` must reference categories or stable ids from deterministic findings only.
+- Do not invent files, paths, or findings not present in the deterministic report.
 
-If invalid:
+## Validation rules
 
-- show deterministic report normally
-- add a warning if useful
-- do not fail the entire analysis unless explicitly requested
+Before accepting AI output:
+
+1. Read `.ai/skills/openai-validation/README.md`
+2. Parse strict JSON (strip markdown fences only if safely detected)
+3. Validate against `schemas/openai-response.schema.json`
+4. Reject missing fields, wrong types, and hallucinated references
+
+## Failure behavior
+
+If validation fails:
+
+- emit deterministic report normally,
+- omit or null `ai_interpretation`,
+- optionally warn on stderr,
+- do not change `risk_score`, `risk_label`, or `findings`,
+- do not fail the entire CLI unless explicitly requested.
+
+## Tests
+
+- use fake OpenAI clients only,
+- no real API calls in pytest,
+- cover missing key, invalid JSON, schema mismatch, and happy path.

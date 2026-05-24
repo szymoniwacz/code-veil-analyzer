@@ -1,20 +1,35 @@
+---
+description: Python style for generated MVP
+alwaysApply: true
+---
+
 # Python Style Rule
 
-Use Python 3.12+.
+Use Python 3.12+ via mise.
+
+Before environment setup, use `.ai/skills/environment-mise/README.md`.
 
 Prefer:
+
 - dataclasses or Pydantic models where useful,
 - pathlib,
 - explicit types,
 - small pure functions,
 - deterministic tests,
-- argparse or Typer only if justified.
+- Typer for CLI.
 
 Avoid:
+
 - heavy frameworks,
 - global mutable state,
 - complex plugin architecture in MVP,
 - implicit filesystem side effects,
 - network calls in tests.
 
-Run formatting and linting with mise-managed ruff.
+Run formatting and linting with mise:
+
+```bash
+mise exec -- ruff check .
+mise exec -- ruff format --check .
+mise exec -- mypy src
+```

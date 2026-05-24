@@ -2,6 +2,8 @@
 
 Use before implementing signals, scoring, or heuristics.
 
+Read: `.ai/skills/heuristic-design/README.md` (this file)
+
 Good heuristic properties:
 
 - deterministic,
@@ -10,21 +12,26 @@ Good heuristic properties:
 - testable,
 - not overconfident.
 
-Each signal should include:
+Each finding in the report must include:
 
-- id,
-- type,
-- severity,
-- path,
+- category (one of the six MVP categories),
+- severity: low / medium / high,
+- confidence: 0..1,
 - message,
-- evidence,
-- confidence.
+- evidence: list of `{ path, detail }`.
 
-Initial heuristics:
+MVP categories:
 
-- wrapper inflation,
-- false modularity,
-- shallow abstraction,
-- duplicate intent,
-- naming camouflage,
-- pass-through layer accumulation.
+- fake_modularity
+- wrapper_inflation
+- duplicate_intent
+- shallow_abstraction
+- over_fragmentation
+- architectural_camouflage
+
+Scoring weights: see `context/foundation/scoring.md`.
+
+Also read:
+
+- `context/architecture/heuristics.md`
+- `.ai/skills/deterministic-first/README.md`
