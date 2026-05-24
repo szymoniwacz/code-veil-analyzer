@@ -1,5 +1,6 @@
-"""Module execution: python -m code_veil."""
+"""Module execution entrypoint."""
 
 from code_veil.cli import app
 
-app()
+if __name__ == "__main__":
+    app()

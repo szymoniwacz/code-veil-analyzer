@@ -35,9 +35,7 @@ def render_text(report: AnalysisReport, min_severity: Severity | None = None) ->
     return buffer.getvalue()
 
 
-def _filter_findings(
-    findings: list[Finding], min_severity: Severity | None
-) -> list[Finding]:
+def _filter_findings(findings: list[Finding], min_severity: Severity | None) -> list[Finding]:
     if min_severity is None:
         return findings
     order = {Severity.LOW: 0, Severity.MEDIUM: 1, Severity.HIGH: 2}
