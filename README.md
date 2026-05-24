@@ -4,21 +4,24 @@ This pack generates the Python MVP of **Code Veil Analyzer** in Cursor.
 
 ## Start here
 
-```text
-prompts/MASTER_IMPLEMENTATION_PROMPT.md
-```
+**1. Pre-flight (read-only):** `prompts/VERIFY_PACK_READY_PROMPT.md`
 
-Paste the full master prompt into Cursor. It defines 15 incremental phases with explicit skill routing, mise commands, and local commits.
+**2. Build the MVP (recommended):** `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md`
+
+Phase definitions and commit messages: `prompts/MASTER_IMPLEMENTATION_PROMPT.md`
 
 ## Supporting prompts
 
 | Prompt | When |
 |---|---|
-| `MASTER_IMPLEMENTATION_PROMPT.md` | Initial full MVP generation |
+| `VERIFY_PACK_READY_PROMPT.md` | Before starting — read-only pack audit |
+| `PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` | **Recommended** — full MVP, one phase at a time |
+| `MASTER_IMPLEMENTATION_PROMPT.md` | Phase specs, skills, commit messages (reference) |
 | `CURSOR_RESUME_PROMPT.md` | Continue after interruption |
+| `RECOVER_FROM_EMPTY_DIFF_PROMPT.md` | Empty diff / no-commit failure recovery |
 | `FINAL_SELF_REVIEW_PROMPT.md` | After MVP is complete (read-only review) |
 | `LINKEDIN_POST_GENERATION_PROMPT.md` | After self-review |
-| `ONE_SHOT_CURSOR_PROMPT.md` | Deprecated; redirects to master |
+| `ONE_SHOT_CURSOR_PROMPT.md` | Deprecated; redirects to phase-by-phase |
 
 ## Core rules
 
