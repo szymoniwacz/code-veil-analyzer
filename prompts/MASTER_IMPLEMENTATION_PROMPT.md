@@ -16,6 +16,7 @@ Read before starting:
 - `.cursor/rules/skill-routing.mdc`
 - `.cursor/rules/environment.mdc`
 - `.cursor/rules/workflow.mdc`
+- `.cursor/rules/phase-gates.mdc`
 - `.cursor/rules/code-veil-analyzer.mdc`
 - `context/foundation/product.md`
 - `context/foundation/mvp-scope.md`
@@ -95,6 +96,51 @@ git commit -m "<short imperative message>"
 
 Use `.ai/skills/commit-strategy/README.md` before every commit.
 
+## Phase gates (mandatory)
+
+Read `.cursor/rules/phase-gates.mdc`.
+
+The repository evolution is part of the deliverable.
+
+The task is not complete unless `git log` shows multiple local commits corresponding to phases.
+
+Do not batch multiple phases before committing.
+
+If git diff is empty during an implementation phase, stop and diagnose instead of continuing.
+
+If you only wrote a plan and did not edit files, the phase failed.
+
+### Hard rules
+
+- implementation phase with empty git diff = **FAILED phase**
+- no next phase without local commit (except phases 1 and 15)
+- no next phase if checks failed
+- no next phase if commit failed
+- no next phase if only planning happened
+- implementation phases must modify real repository files
+
+### Mandatory gate flow (phases 2–14)
+
+Run in order after each implementation phase:
+
+```bash
+mise exec -- pytest
+mise exec -- ruff check .
+mise exec -- ruff format --check .
+# mypy when src/ exists:
+mise exec -- mypy src
+git status --short
+git diff --stat
+git diff --name-only
+git add <relevant files>
+git commit -m "<short imperative message>"
+git log --oneline -1
+```
+
+Steps 1–4 may be skipped only when not applicable yet (document why).
+Step 5 is satisfied when `git diff --name-only` lists changed files.
+Do not proceed to the next phase until step 8 succeeds.
+
 ## Canonical contracts
 
 - Analysis report JSON: `schemas/analysis-report.schema.json`
@@ -111,15 +157,15 @@ Every phase below must start with:
 Using skills: <listed skill names>
 ```
 
-Every phase below must end with:
+Every **implementation phase** (2–14) must end with the mandatory gate flow above.
+Do not start the next phase if the current phase failed a gate.
 
-1. run mise checks (pytest, ruff check, ruff format --check, mypy when `src/` exists),
-2. run at least one CLI smoke command when CLI exists,
-3. inspect `git diff`,
-4. create a local commit,
-5. do not push.
+Read-only phases (1 and 15) skip commit when diff is empty.
 
-Skip checks that do not apply yet (e.g. mypy before `src/` exists).
+After gates pass:
+
+- run at least one CLI smoke command when CLI exists,
+- do not push.
 
 ---
 

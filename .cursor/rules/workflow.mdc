@@ -7,6 +7,12 @@ alwaysApply: true
 
 Do not build the whole app in one pass.
 
+The repository evolution is part of the deliverable.
+
+Do not batch multiple phases before committing.
+
+Before every phase, read `.cursor/rules/phase-gates.mdc`.
+
 ## Before starting any phase
 
 Write the required skill marker:
@@ -21,9 +27,11 @@ See `.cursor/rules/skill-routing.mdc` for the full path table.
 ## Each milestone must include
 
 1. `Using skills: ...` marker and skill file reads,
-2. scoped implementation,
+2. scoped implementation (real file edits),
 3. `mise exec -- ...` checks,
-4. local commit (use `.ai/skills/commit-strategy/README.md`),
-5. short summary listing skills used with paths.
+4. phase gate flow (see `.cursor/rules/phase-gates.mdc`),
+5. local commit (use `.ai/skills/commit-strategy/README.md`),
+6. short summary listing skills used with paths.
 
 Do not start implementation before step 1.
+Do not start the next phase if the current phase failed a gate.

@@ -1,0 +1,60 @@
+---
+description: Mandatory phase gates for incremental implementation
+alwaysApply: true
+---
+
+# Phase gates are mandatory
+
+The repository evolution is part of the deliverable.
+
+The task is not complete unless `git log` shows multiple local commits corresponding to phases.
+
+Do not batch multiple phases before committing.
+
+## Failed phase conditions
+
+Stop immediately. Do not start the next phase if any of these occur during an **implementation phase**:
+
+- `git diff` is empty (no file changes),
+- no local commit was created,
+- mise checks were skipped without documented reason,
+- checks failed,
+- `git commit` failed,
+- only planning happened (no real repository files edited),
+- multiple phases were implemented before a commit.
+
+If git diff is empty during an implementation phase, stop and diagnose instead of continuing.
+
+If you only wrote a plan and did not edit files, the phase failed.
+
+Implementation phases must modify real repository files.
+
+## Mandatory gate flow (implementation phases)
+
+Run in order. Do not skip steps.
+
+1. run mise checks,
+2. `git status --short`,
+3. `git diff --stat`,
+4. `git diff --name-only`,
+5. verify files actually changed (non-empty diff),
+6. `git add <relevant files>`,
+7. `git commit -m "..."`,
+8. `git log --oneline -1`,
+9. only then continue to the next phase.
+
+Use `.ai/skills/commit-strategy/README.md` before step 7.
+
+## Hard rules
+
+- implementation phase with empty git diff = **FAILED phase**
+- no next phase without local commit (except read-only phases 1 and 15),
+- no next phase if checks failed,
+- no next phase if commit failed,
+- no next phase if only planning happened,
+- do not batch multiple phases before committing.
+
+## Read-only phases
+
+Phases 1 and 15 in `prompts/MASTER_IMPLEMENTATION_PROMPT.md` may skip commit when diff is empty.
+All other phases require a commit before continuing.

@@ -103,6 +103,41 @@ Read:
 
 Do not skip the marker. Do not guess skills. Use the phase mapping in `prompts/MASTER_IMPLEMENTATION_PROMPT.md`.
 
+## Phase gates (mandatory)
+
+Read `.cursor/rules/phase-gates.mdc` before every implementation phase.
+
+The repository evolution is part of the deliverable.
+
+The task is not complete unless `git log` shows multiple local commits corresponding to phases.
+
+Do not batch multiple phases before committing.
+
+If git diff is empty during an implementation phase, stop and diagnose instead of continuing.
+
+If you only wrote a plan and did not edit files, the phase failed.
+
+### Failed phase — do not continue
+
+- implementation phase with empty git diff = **FAILED phase**
+- no next phase without local commit (except read-only phases 1 and 15)
+- no next phase if checks failed
+- no next phase if commit failed
+- no next phase if only planning happened
+- implementation phases must modify real repository files
+
+### Mandatory gate flow (implementation phases)
+
+1. run mise checks,
+2. `git status --short`,
+3. `git diff --stat`,
+4. `git diff --name-only`,
+5. verify files actually changed,
+6. `git add <relevant files>`,
+7. `git commit -m "..."`,
+8. `git log --oneline -1`,
+9. only then continue to the next phase.
+
 ## Local-only git policy
 
 You may create local commits.
