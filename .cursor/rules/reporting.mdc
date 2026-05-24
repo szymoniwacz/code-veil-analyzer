@@ -1,0 +1,11 @@
+---
+description: Report contract rules
+alwaysApply: true
+---
+
+Before changing JSON output, schemas, renderers, or report models, use:
+
+`.ai/skills/reporting-contracts/README.md`
+
+JSON output is a contract.
+Do not break it casually.

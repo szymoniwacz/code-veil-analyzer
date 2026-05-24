@@ -1,0 +1,40 @@
+---
+description: Incremental engineering workflow
+alwaysApply: true
+---
+
+# Workflow
+
+Do not build the whole app in one pass.
+
+The repository evolution is part of the deliverable.
+
+Do not batch multiple phases before committing.
+
+Before every phase, read `.cursor/rules/phase-gates.mdc`.
+
+## Before starting any phase
+
+Write the required skill marker:
+
+```text
+Using skills: <skill-name>, <skill-name>
+```
+
+Read every skill file for that phase from `.ai/skills/<skill-name>/README.md`.
+See `.cursor/rules/skill-routing.mdc` for the full path table.
+
+## Each milestone must include
+
+1. `Using skills: ...` marker and skill file reads,
+2. scoped implementation (real file edits),
+3. strict commit checklist (see `.ai/skills/commit-strategy/README.md`),
+4. verified local commit (see `.cursor/rules/phase-gates.mdc`),
+5. short summary listing skills used with paths.
+
+Commit verification is part of the phase, not an optional cleanup step.
+
+The agent must not summarize a phase as complete unless the local commit exists.
+
+Do not start implementation before step 1.
+Do not start the next phase if the current phase failed a gate or commit verification.

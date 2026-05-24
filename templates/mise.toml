@@ -1,0 +1,20 @@
+[tools]
+python = "3.12"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
+
+[tasks.test]
+run = "pytest"
+
+[tasks.lint]
+run = "ruff check ."
+
+[tasks.format-check]
+run = "ruff format --check ."
+
+[tasks.typecheck]
+run = "mypy src"
+
+[tasks.check]
+depends = ["test", "lint", "format-check", "typecheck"]

@@ -1,0 +1,83 @@
+---
+description: Mandatory phase gates for incremental implementation
+alwaysApply: true
+---
+
+# Phase gates are mandatory
+
+The repository evolution is part of the deliverable.
+
+The task is not complete unless `git log` shows multiple local commits corresponding to phases.
+
+Do not batch multiple phases before committing.
+
+Commit verification is part of the phase, not an optional cleanup step.
+
+The agent must not summarize a phase as complete unless the local commit exists.
+
+## Failed phase conditions
+
+Stop immediately. Do not start the next phase if any of these occur during an **implementation phase**:
+
+- `git diff` is empty (no file changes),
+- no local commit was created,
+- mise checks were skipped without documented reason,
+- checks failed,
+- `git commit` failed,
+- commit verification failed,
+- only planning happened (no real repository files edited),
+- multiple phases were implemented before a commit.
+
+If git diff is empty during an implementation phase, stop and diagnose instead of continuing.
+
+If you only wrote a plan and did not edit files, the phase failed.
+
+Implementation phases must modify real repository files.
+
+## Strict commit checklist (implementation phases)
+
+Use `.ai/skills/commit-strategy/README.md`.
+
+### Before commit
+
+1. run required mise checks,
+2. `git status --short`,
+3. `git diff --stat`,
+4. `git diff --name-only`,
+5. verify changed files match the current phase,
+6. do not stage unrelated files.
+
+### Commit
+
+1. `git add` only relevant files,
+2. `git commit -m "<phase commit message>"`.
+
+### After commit
+
+1. `git log --oneline -1`,
+2. `git status --short`,
+3. verify the expected commit exists.
+
+Only then continue to the next phase.
+
+## Commit failure rules
+
+- if `git diff` is empty, stop,
+- if `git commit` fails, stop,
+- if `git log --oneline -1` does not show the expected commit, stop,
+- if working tree contains unexpected files, stop and report,
+- never continue to the next phase after failed commit verification.
+
+## Hard rules
+
+- implementation phase with empty git diff = **FAILED phase**
+- no next phase without local commit (except read-only phases 1 and 15),
+- no next phase if checks failed,
+- no next phase if commit failed,
+- no next phase if only planning happened,
+- do not batch multiple phases before committing.
+
+## Read-only phases
+
+Phases 1 and 15 in `prompts/MASTER_IMPLEMENTATION_PROMPT.md` may skip commit when diff is empty.
+All other phases require a verified local commit before continuing.

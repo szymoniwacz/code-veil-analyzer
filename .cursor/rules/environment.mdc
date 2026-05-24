@@ -1,0 +1,32 @@
+---
+description: mise environment rules
+alwaysApply: true
+---
+
+# mise is mandatory
+
+Never use system Python or plain commands.
+
+Forbidden:
+
+- `python ...`
+- `pip ...`
+- `pytest ...`
+- `ruff ...`
+- `mypy ...`
+- `code-veil ...` (without `mise exec --`)
+
+Allowed:
+
+- `mise exec -- python ...`
+- `mise exec -- python -m pip ...`
+- `mise exec -- pytest ...`
+- `mise exec -- ruff check .`
+- `mise exec -- ruff format --check .`
+- `mise exec -- mypy src`
+- `mise exec -- code-veil ...`
+- `mise run <task>` (tasks in `mise.toml` use the managed `.venv`)
+
+Before environment changes, use:
+
+`.ai/skills/environment-mise/README.md`

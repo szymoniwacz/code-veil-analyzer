@@ -1,0 +1,53 @@
+---
+description: Explicit routing for AI skills in Code Veil Analyzer
+alwaysApply: true
+---
+
+# Skill routing is mandatory
+
+Cursor must not guess when to use skills.
+
+## Before starting any phase
+
+The agent must write:
+
+```text
+Using skills: <skill-name>, <skill-name>
+```
+
+Then read every listed skill file before writing or editing code.
+
+## All skills (exact paths)
+
+| Skill | Path |
+|---|---|
+| environment-mise | `.ai/skills/environment-mise/README.md` |
+| architecture-review | `.ai/skills/architecture-review/README.md` |
+| heuristic-design | `.ai/skills/heuristic-design/README.md` |
+| deterministic-first | `.ai/skills/deterministic-first/README.md` |
+| repo-consistency | `.ai/skills/repo-consistency/README.md` |
+| testing-discipline | `.ai/skills/testing-discipline/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
+| reporting-contracts | `.ai/skills/reporting-contracts/README.md` |
+| openai-validation | `.ai/skills/openai-validation/README.md` |
+| safe-refactor | `.ai/skills/safe-refactor/README.md` |
+
+## Work-type mapping
+
+- Environment/setup: `.ai/skills/environment-mise/README.md`
+- Architecture decisions: `.ai/skills/architecture-review/README.md`
+- Heuristics/scoring/signals: `.ai/skills/heuristic-design/README.md`
+- Deterministic vs AI boundary: `.ai/skills/deterministic-first/README.md`
+- Repo consistency: `.ai/skills/repo-consistency/README.md`
+- Testing/checks: `.ai/skills/testing-discipline/README.md`
+- Local commits: `.ai/skills/commit-strategy/README.md`
+- JSON/report contracts: `.ai/skills/reporting-contracts/README.md`
+- OpenAI validation: `.ai/skills/openai-validation/README.md`
+- Refactoring: `.ai/skills/safe-refactor/README.md`
+
+## Rules
+
+1. Write `Using skills: ...` before each phase.
+2. Read the matching README files; do not rely on memory.
+3. If a phase touches multiple concerns, use multiple skills.
+4. Follow phase skill lists in `prompts/MASTER_IMPLEMENTATION_PROMPT.md`.

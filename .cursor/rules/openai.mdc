@@ -1,0 +1,13 @@
+---
+description: Optional OpenAI boundary rules
+alwaysApply: true
+---
+
+Before implementing OpenAI code, use both:
+
+- `.ai/skills/deterministic-first/README.md`
+- `.ai/skills/openai-validation/README.md`
+
+OpenAI is optional and interpretive only.
+It must not decide the deterministic score.
+All AI output must be schema validated.
