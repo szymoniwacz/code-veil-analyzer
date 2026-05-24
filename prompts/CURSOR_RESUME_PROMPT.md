@@ -33,7 +33,15 @@ Remember:
 
 - use mise for every Python/test/lint/type command,
 - keep commits local; do not push,
-- run tests and lint before committing,
+- run checks before committing:
+
+```bash
+mise exec -- pytest
+mise exec -- ruff check .
+mise exec -- ruff format --check .
+mise exec -- mypy src
+```
+
 - commit after meaningful milestones,
 - keep deterministic core as source of truth,
 - canonical schemas: `schemas/analysis-report.schema.json`, `schemas/openai-response.schema.json`.

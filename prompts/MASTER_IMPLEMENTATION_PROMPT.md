@@ -79,6 +79,8 @@ mise exec -- mypy src
 mise exec -- code-veil --help
 ```
 
+Or aggregate checks: `mise run check`
+
 ## Local-only git
 
 You may create local commits and branches.
@@ -298,7 +300,7 @@ mise exec -- pytest tests/test_cli.py -q
 
 **Commit message:** `Add CLI skeleton with analyze command`
 
-**Success criteria:** Help works via `code-veil` and `python -m code_veil`; basic CLI test passes.
+**Success criteria:** Help works via `mise exec -- code-veil --help` and `mise exec -- python -m code_veil --help`; basic CLI test passes.
 
 ---
 

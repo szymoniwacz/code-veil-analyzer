@@ -44,3 +44,5 @@ mise exec -- mypy src
 mise exec -- code-veil analyze tests/fixtures/clean_project
 mise exec -- code-veil analyze tests/fixtures/illusion_project --format json
 ```
+
+Or: `mise run check`

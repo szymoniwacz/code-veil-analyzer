@@ -11,4 +11,6 @@ All checks must use mise:
 
 - `mise exec -- pytest`
 - `mise exec -- ruff check .`
+- `mise exec -- ruff format --check .`
 - `mise exec -- mypy src`
+- `mise run check` (runs test, lint, format-check, typecheck via `mise.toml` tasks)

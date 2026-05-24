@@ -29,6 +29,28 @@ Paste the full master prompt into Cursor. It defines 15 incremental phases with 
 - optional `--ai` with strict JSON validation,
 - canonical schemas in `schemas/`.
 
+## Environment
+
+All executable commands use mise:
+
+```bash
+mise exec -- python -V
+mise exec -- python -m pip install -e '.[dev]'
+mise exec -- pytest
+mise exec -- ruff check .
+mise exec -- ruff format --check .
+mise exec -- mypy src
+mise exec -- code-veil --help
+```
+
+Or use mise tasks (same managed `.venv`):
+
+```bash
+mise run check
+mise run test
+mise run lint
+```
+
 ## Key docs
 
 - Agent instructions: `AGENTS.md`

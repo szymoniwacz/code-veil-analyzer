@@ -12,8 +12,8 @@ README should include:
 8. Explanation of risk score
 9. Explanation of finding categories
 10. Optional AI mode, if implemented
-11. Development commands
-12. Test commands
+11. Development commands (must use `mise exec --` or `mise run <task>`)
+12. Test commands (must use `mise exec -- pytest` or `mise run test`)
 13. Limitations
 14. Roadmap
 

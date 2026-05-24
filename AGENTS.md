@@ -23,7 +23,12 @@ Always use:
 - `mise exec -- python -m pip ...`
 - `mise exec -- pytest ...`
 - `mise exec -- ruff check .`
+- `mise exec -- ruff format --check .`
 - `mise exec -- mypy src`
+- `mise exec -- code-veil ...`
+- `mise run <task>` (e.g. `mise run check`, `mise run test`)
+
+See `.ai/skills/environment-mise/README.md` for the full command reference.
 
 ## Core concept
 

@@ -15,5 +15,8 @@ All commands through mise:
 ```bash
 mise exec -- pytest
 mise exec -- ruff check .
+mise exec -- ruff format --check .
 mise exec -- mypy src
 ```
+
+Or: `mise run check`

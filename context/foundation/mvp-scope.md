@@ -3,7 +3,7 @@
 ## Must have
 
 - Python package using `pyproject.toml`
-- CLI command: `code-veil analyze PATH`
+- CLI command: `code-veil analyze PATH` (invoke in development with `mise exec -- code-veil analyze PATH`)
 - deterministic repository scanner
 - file filtering and ignored directories
 - maintainability illusion heuristics

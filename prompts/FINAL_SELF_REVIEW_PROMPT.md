@@ -40,6 +40,7 @@ Does the generated project show:
 ```bash
 mise exec -- pytest
 mise exec -- ruff check .
+mise exec -- ruff format --check .
 mise exec -- mypy src
 mise exec -- code-veil analyze .
 mise exec -- code-veil analyze . --format json --output reports/self-analysis.json

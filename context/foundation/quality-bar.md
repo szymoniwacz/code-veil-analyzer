@@ -15,6 +15,8 @@ mise exec -- code-veil analyze tests/fixtures/illusion_project --format json
 mise exec -- code-veil analyze . --format json --output reports/self-analysis.json
 ```
 
+Or: `mise run check`
+
 Required:
 
 - all tests pass,
