@@ -39,11 +39,32 @@ Detect signals such as:
 - pass-through layer accumulation,
 - weak responsibility spread.
 
-## Skill routing
+## Skill routing (mandatory)
 
 Do not treat `.ai/skills` as passive documentation.
 
-Before each type of work, read the matching skill file.
+Before each phase or milestone:
+
+1. Read every skill file listed for that phase.
+2. Write the required marker (see below).
+3. Only then start implementation.
+
+### All skills and exact paths
+
+| Skill | Path |
+|---|---|
+| environment-mise | `.ai/skills/environment-mise/README.md` |
+| architecture-review | `.ai/skills/architecture-review/README.md` |
+| heuristic-design | `.ai/skills/heuristic-design/README.md` |
+| deterministic-first | `.ai/skills/deterministic-first/README.md` |
+| repo-consistency | `.ai/skills/repo-consistency/README.md` |
+| testing-discipline | `.ai/skills/testing-discipline/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
+| reporting-contracts | `.ai/skills/reporting-contracts/README.md` |
+| openai-validation | `.ai/skills/openai-validation/README.md` |
+| safe-refactor | `.ai/skills/safe-refactor/README.md` |
+
+### Work-type routing
 
 | Work type | Required skill file |
 |---|---|
@@ -62,19 +83,25 @@ Canonical entry prompt: `prompts/MASTER_IMPLEMENTATION_PROMPT.md`
 
 Canonical schemas: `schemas/analysis-report.schema.json`, `schemas/openai-response.schema.json`
 
-## Required skill use markers
+## Required skill use marker
 
-When starting each milestone, explicitly state in your plan:
+**Before starting any phase**, the agent must write:
 
 ```text
 Using skills: <skill-name>, <skill-name>
 ```
 
-Example:
+Then list the paths read, for example:
 
 ```text
 Using skills: environment-mise, architecture-review, commit-strategy
+Read:
+- .ai/skills/environment-mise/README.md
+- .ai/skills/architecture-review/README.md
+- .ai/skills/commit-strategy/README.md
 ```
+
+Do not skip the marker. Do not guess skills. Use the phase mapping in `prompts/MASTER_IMPLEMENTATION_PROMPT.md`.
 
 ## Local-only git policy
 
@@ -102,6 +129,8 @@ After every meaningful milestone:
 3. create a local commit,
 4. continue.
 
+Use `.ai/skills/commit-strategy/README.md` before every commit.
+
 Commit messages must be:
 
 - short,
@@ -115,7 +144,7 @@ Commit messages must be:
 
 Report:
 
-- skills used per phase,
+- skills used per phase (names and paths),
 - commits created,
 - files changed,
 - commands run,

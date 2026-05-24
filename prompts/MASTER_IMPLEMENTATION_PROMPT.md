@@ -31,13 +31,15 @@ Read before starting:
 
 ## Critical skill routing rule
 
-Before each phase, read the listed skill files and write:
+**Before starting any phase**, the agent must write:
 
 ```text
 Using skills: <skill-name>, <skill-name>
 ```
 
-Skill paths (always use full paths when reading):
+Then read every skill file listed for that phase. Do not start coding until both steps are done.
+
+### All skills (exact paths)
 
 | Skill | Path |
 |---|---|
@@ -51,6 +53,8 @@ Skill paths (always use full paths when reading):
 | reporting-contracts | `.ai/skills/reporting-contracts/README.md` |
 | openai-validation | `.ai/skills/openai-validation/README.md` |
 | safe-refactor | `.ai/skills/safe-refactor/README.md` |
+
+Each phase below lists which skills to use and repeats their paths.
 
 ## Environment (non-negotiable)
 
@@ -101,6 +105,12 @@ Use `.ai/skills/commit-strategy/README.md` before every commit.
 
 ## Phase workflow template
 
+Every phase below must start with:
+
+```text
+Using skills: <listed skill names>
+```
+
 Every phase below must end with:
 
 1. run mise checks (pytest, ruff check, ruff format --check, mypy when `src/` exists),
@@ -119,7 +129,14 @@ Skip checks that do not apply yet (e.g. mypy before `src/` exists).
 
 **Files likely to change:** none (read-only)
 
-**Skills:** `environment-mise`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: environment-mise, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| environment-mise | `.ai/skills/environment-mise/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -148,7 +165,16 @@ mise exec -- python -V
 - `src/code_veil/__init__.py`
 - `.gitignore` updates if needed
 
-**Skills:** `environment-mise`, `architecture-review`, `repo-consistency`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: environment-mise, architecture-review, repo-consistency, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| environment-mise | `.ai/skills/environment-mise/README.md` |
+| architecture-review | `.ai/skills/architecture-review/README.md` |
+| repo-consistency | `.ai/skills/repo-consistency/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -172,7 +198,15 @@ mise exec -- python -c "import code_veil; print(code_veil.__version__)"
 - `src/code_veil/cli.py`
 - `src/code_veil/__main__.py`
 
-**Skills:** `architecture-review`, `testing-discipline`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: architecture-review, testing-discipline, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| architecture-review | `.ai/skills/architecture-review/README.md` |
+| testing-discipline | `.ai/skills/testing-discipline/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -197,7 +231,16 @@ mise exec -- pytest tests/test_cli.py -q
 - `src/code_veil/scanner.py`
 - `tests/test_scanner.py` or scanner tests in `tests/test_analyzer.py`
 
-**Skills:** `architecture-review`, `repo-consistency`, `testing-discipline`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: architecture-review, repo-consistency, testing-discipline, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| architecture-review | `.ai/skills/architecture-review/README.md` |
+| repo-consistency | `.ai/skills/repo-consistency/README.md` |
+| testing-discipline | `.ai/skills/testing-discipline/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -221,7 +264,16 @@ mise exec -- ruff check .
 - `src/code_veil/models.py`
 - `src/code_veil/analyzer.py` (orchestration stub)
 
-**Skills:** `architecture-review`, `reporting-contracts`, `repo-consistency`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: architecture-review, reporting-contracts, repo-consistency, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| architecture-review | `.ai/skills/architecture-review/README.md` |
+| reporting-contracts | `.ai/skills/reporting-contracts/README.md` |
+| repo-consistency | `.ai/skills/repo-consistency/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -251,7 +303,16 @@ mise exec -- mypy src
 - `src/code_veil/heuristics/architectural_camouflage.py`
 - `src/code_veil/heuristics/__init__.py`
 
-**Skills:** `heuristic-design`, `deterministic-first`, `testing-discipline`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: heuristic-design, deterministic-first, testing-discipline, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| heuristic-design | `.ai/skills/heuristic-design/README.md` |
+| deterministic-first | `.ai/skills/deterministic-first/README.md` |
+| testing-discipline | `.ai/skills/testing-discipline/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -275,7 +336,16 @@ mise exec -- mypy src
 - `src/code_veil/scoring.py`
 - `tests/test_scoring.py`
 
-**Skills:** `heuristic-design`, `deterministic-first`, `reporting-contracts`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: heuristic-design, deterministic-first, reporting-contracts, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| heuristic-design | `.ai/skills/heuristic-design/README.md` |
+| deterministic-first | `.ai/skills/deterministic-first/README.md` |
+| reporting-contracts | `.ai/skills/reporting-contracts/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -299,7 +369,15 @@ mise exec -- pytest tests/test_scoring.py -q
 - `src/code_veil/renderers/json.py`
 - `src/code_veil/cli.py`
 
-**Skills:** `reporting-contracts`, `testing-discipline`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: reporting-contracts, testing-discipline, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| reporting-contracts | `.ai/skills/reporting-contracts/README.md` |
+| testing-discipline | `.ai/skills/testing-discipline/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -323,7 +401,15 @@ mise exec -- code-veil analyze tests/fixtures/clean_project --format json
 - `src/code_veil/renderers/json.py` or validation helper
 - `tests/test_json_output.py`
 
-**Skills:** `reporting-contracts`, `testing-discipline`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: reporting-contracts, testing-discipline, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| reporting-contracts | `.ai/skills/reporting-contracts/README.md` |
+| testing-discipline | `.ai/skills/testing-discipline/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -349,7 +435,15 @@ mise exec -- pytest tests/test_json_output.py -q
 - `tests/test_analyzer.py`
 - `tests/test_heuristics.py`
 
-**Skills:** `testing-discipline`, `heuristic-design`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: testing-discipline, heuristic-design, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| testing-discipline | `.ai/skills/testing-discipline/README.md` |
+| heuristic-design | `.ai/skills/heuristic-design/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -376,7 +470,16 @@ mise exec -- code-veil analyze tests/fixtures/illusion_project --format json
 - `src/code_veil/ai/__init__.py`
 - `src/code_veil/cli.py`
 
-**Skills:** `deterministic-first`, `openai-validation`, `architecture-review`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: deterministic-first, openai-validation, architecture-review, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| deterministic-first | `.ai/skills/deterministic-first/README.md` |
+| openai-validation | `.ai/skills/openai-validation/README.md` |
+| architecture-review | `.ai/skills/architecture-review/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -401,7 +504,16 @@ mise exec -- pytest -q -k ai
 - `src/code_veil/ai/validator.py`
 - `tests/test_ai_validation.py`
 
-**Skills:** `openai-validation`, `deterministic-first`, `testing-discipline`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: openai-validation, deterministic-first, testing-discipline, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| openai-validation | `.ai/skills/openai-validation/README.md` |
+| deterministic-first | `.ai/skills/deterministic-first/README.md` |
+| testing-discipline | `.ai/skills/testing-discipline/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -423,7 +535,15 @@ mise exec -- pytest -q -k "ai or openai"
 
 - `README.md`
 
-**Skills:** `repo-consistency`, `reporting-contracts`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: repo-consistency, reporting-contracts, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| repo-consistency | `.ai/skills/repo-consistency/README.md` |
+| reporting-contracts | `.ai/skills/reporting-contracts/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -446,7 +566,15 @@ mise exec -- code-veil analyze tests/fixtures/clean_project
 
 - `.github/workflows/ci.yml`
 
-**Skills:** `testing-discipline`, `environment-mise`, `commit-strategy`
+**Skills (read before coding):**
+
+Write: `Using skills: testing-discipline, environment-mise, commit-strategy`
+
+| Skill | Path |
+|---|---|
+| testing-discipline | `.ai/skills/testing-discipline/README.md` |
+| environment-mise | `.ai/skills/environment-mise/README.md` |
+| commit-strategy | `.ai/skills/commit-strategy/README.md` |
 
 **Commands:**
 
@@ -473,7 +601,13 @@ mise exec -- code-veil analyze . --format json --output reports/self-analysis.js
 
 **Files likely to change:** none
 
-**Skills:** `safe-refactor` (read-only review)
+**Skills (read before coding):**
+
+Write: `Using skills: safe-refactor`
+
+| Skill | Path |
+|---|---|
+| safe-refactor | `.ai/skills/safe-refactor/README.md` |
 
 **Commands:**
 
@@ -513,7 +647,7 @@ mise exec -- python -m code_veil analyze PATH
 
 Include:
 
-- skills used per phase,
+- skills used per phase (names and `.ai/skills/*/README.md` paths),
 - commits created (messages),
 - files created/changed,
 - commands run,

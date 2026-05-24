@@ -7,12 +7,23 @@ alwaysApply: true
 
 Do not build the whole app in one pass.
 
-Each milestone must include:
+## Before starting any phase
 
-1. skill routing statement,
+Write the required skill marker:
+
+```text
+Using skills: <skill-name>, <skill-name>
+```
+
+Read every skill file for that phase from `.ai/skills/<skill-name>/README.md`.
+See `.cursor/rules/skill-routing.mdc` for the full path table.
+
+## Each milestone must include
+
+1. `Using skills: ...` marker and skill file reads,
 2. scoped implementation,
 3. `mise exec -- ...` checks,
-4. local commit,
-5. short summary.
+4. local commit (use `.ai/skills/commit-strategy/README.md`),
+5. short summary listing skills used with paths.
 
-Use `.ai/skills/commit-strategy/README.md` before every commit.
+Do not start implementation before step 1.
