@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from jsonschema import ValidationError
 
 from code_veil.analyzer import analyze_path
 from code_veil.renderers.json import render_json
@@ -21,5 +22,5 @@ def test_rendered_json_validates_against_schema() -> None:
 
 
 def test_invalid_payload_rejected() -> None:
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         validate_report_dict({"tool": "code-veil-analyzer"})

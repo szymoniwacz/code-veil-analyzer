@@ -6,7 +6,6 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-import jsonschema
 from jsonschema import Draft202012Validator
 
 from code_veil.models import AnalysisReport
