@@ -26,7 +26,7 @@ def score_findings(findings: list[Finding]) -> tuple[int, RiskLabel]:
     for finding in findings:
         base = CATEGORY_WEIGHTS.get(finding.category, 10)
         total += base * SEVERITY_MULTIPLIER[finding.severity] * finding.confidence
-    score = min(100, int(round(total)))
+    score = min(100, round(total))
     return score, label_for_score(score)
 
 
