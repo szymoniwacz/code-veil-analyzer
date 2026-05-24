@@ -14,6 +14,7 @@ def test_help() -> None:
 
 
 def test_analyze_stub(tmp_path) -> None:
+    (tmp_path / "sample.py").write_text("print('ok')\n")
     result = runner.invoke(app, ["analyze", str(tmp_path)])
     assert result.exit_code == 0
-    assert "Analysis stub" in result.output
+    assert "Risk score" in result.output
