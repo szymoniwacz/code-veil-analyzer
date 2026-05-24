@@ -85,16 +85,11 @@ You may create local commits and branches.
 
 You must not push, fetch, pull, create PRs, create tags, create releases, or modify remotes.
 
-After every phase:
-
-```bash
-git status
-git diff --stat
-git add <relevant files>
-git commit -m "<short imperative message>"
-```
-
 Use `.ai/skills/commit-strategy/README.md` before every commit.
+
+Commit verification is part of the phase, not an optional cleanup step.
+
+The agent must not summarize a phase as complete unless the local commit exists.
 
 ## Phase gates (mandatory)
 
@@ -116,30 +111,69 @@ If you only wrote a plan and did not edit files, the phase failed.
 - no next phase without local commit (except phases 1 and 15)
 - no next phase if checks failed
 - no next phase if commit failed
+- no next phase if commit verification failed
 - no next phase if only planning happened
 - implementation phases must modify real repository files
 
-### Mandatory gate flow (phases 2–14)
+### Strict commit checklist (phases 2–14)
 
-Run in order after each implementation phase:
+Run in order after each implementation phase.
+
+**Before commit:**
 
 ```bash
 mise exec -- pytest
 mise exec -- ruff check .
 mise exec -- ruff format --check .
-# mypy when src/ exists:
+# when src/ exists:
 mise exec -- mypy src
 git status --short
 git diff --stat
 git diff --name-only
-git add <relevant files>
-git commit -m "<short imperative message>"
-git log --oneline -1
+# verify changed files match current phase; do not stage unrelated files
 ```
 
-Steps 1–4 may be skipped only when not applicable yet (document why).
-Step 5 is satisfied when `git diff --name-only` lists changed files.
-Do not proceed to the next phase until step 8 succeeds.
+**Commit:**
+
+```bash
+git add <relevant files only>
+git commit -m "<phase commit message>"
+```
+
+**After commit:**
+
+```bash
+git log --oneline -1
+git status --short
+# verify the expected commit exists
+```
+
+Mise checks may be skipped only when not applicable yet (document why).
+
+**Failure rules:** if `git diff` is empty, stop; if `git commit` fails, stop; if `git log --oneline -1` does not show the expected commit, stop; if working tree contains unexpected files, stop and report; never continue after failed commit verification.
+
+### Good commit messages
+
+- Bootstrap Python package structure
+- Add CLI skeleton
+- Add repository scanner
+- Add deterministic analysis models
+- Add maintainability heuristics
+- Add deterministic risk scoring
+- Add report renderers
+- Validate report schema
+- Add OpenAI interpretation adapter
+- Validate OpenAI responses
+- Document CLI workflow
+
+### Bad commit messages
+
+- Update files
+- Fix stuff
+- Generate project
+- AI changes
+- Final app
+- Big implementation
 
 ## Canonical contracts
 
@@ -157,8 +191,8 @@ Every phase below must start with:
 Using skills: <listed skill names>
 ```
 
-Every **implementation phase** (2–14) must end with the mandatory gate flow above.
-Do not start the next phase if the current phase failed a gate.
+Every **implementation phase** (2–14) must end with the strict commit checklist above.
+Do not start the next phase if the current phase failed a gate or commit verification.
 
 Read-only phases (1 and 15) skip commit when diff is empty.
 

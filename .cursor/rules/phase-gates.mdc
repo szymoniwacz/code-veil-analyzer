@@ -11,6 +11,10 @@ The task is not complete unless `git log` shows multiple local commits correspon
 
 Do not batch multiple phases before committing.
 
+Commit verification is part of the phase, not an optional cleanup step.
+
+The agent must not summarize a phase as complete unless the local commit exists.
+
 ## Failed phase conditions
 
 Stop immediately. Do not start the next phase if any of these occur during an **implementation phase**:
@@ -20,6 +24,7 @@ Stop immediately. Do not start the next phase if any of these occur during an **
 - mise checks were skipped without documented reason,
 - checks failed,
 - `git commit` failed,
+- commit verification failed,
 - only planning happened (no real repository files edited),
 - multiple phases were implemented before a commit.
 
@@ -29,21 +34,39 @@ If you only wrote a plan and did not edit files, the phase failed.
 
 Implementation phases must modify real repository files.
 
-## Mandatory gate flow (implementation phases)
+## Strict commit checklist (implementation phases)
 
-Run in order. Do not skip steps.
+Use `.ai/skills/commit-strategy/README.md`.
 
-1. run mise checks,
+### Before commit
+
+1. run required mise checks,
 2. `git status --short`,
 3. `git diff --stat`,
 4. `git diff --name-only`,
-5. verify files actually changed (non-empty diff),
-6. `git add <relevant files>`,
-7. `git commit -m "..."`,
-8. `git log --oneline -1`,
-9. only then continue to the next phase.
+5. verify changed files match the current phase,
+6. do not stage unrelated files.
 
-Use `.ai/skills/commit-strategy/README.md` before step 7.
+### Commit
+
+1. `git add` only relevant files,
+2. `git commit -m "<phase commit message>"`.
+
+### After commit
+
+1. `git log --oneline -1`,
+2. `git status --short`,
+3. verify the expected commit exists.
+
+Only then continue to the next phase.
+
+## Commit failure rules
+
+- if `git diff` is empty, stop,
+- if `git commit` fails, stop,
+- if `git log --oneline -1` does not show the expected commit, stop,
+- if working tree contains unexpected files, stop and report,
+- never continue to the next phase after failed commit verification.
 
 ## Hard rules
 
@@ -57,4 +80,4 @@ Use `.ai/skills/commit-strategy/README.md` before step 7.
 ## Read-only phases
 
 Phases 1 and 15 in `prompts/MASTER_IMPLEMENTATION_PROMPT.md` may skip commit when diff is empty.
-All other phases require a commit before continuing.
+All other phases require a verified local commit before continuing.
