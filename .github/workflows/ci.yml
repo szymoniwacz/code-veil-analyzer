@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, cursor-generated]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - name: Install
+        run: mise exec -- python -m pip install -e '.[dev]'
+      - name: Tests
+        run: mise exec -- pytest
+      - name: Lint
+        run: mise exec -- ruff check .
+      - name: Format
+        run: mise exec -- ruff format --check .
+      - name: Types
+        run: mise exec -- mypy src
+      - name: CLI smoke
+        run: |
+          mise exec -- code-veil --help
+          mise exec -- code-veil analyze tests/fixtures/clean_project
+          mise exec -- code-veil analyze tests/fixtures/illusion_project --format json
