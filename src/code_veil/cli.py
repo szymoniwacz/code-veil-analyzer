@@ -8,6 +8,7 @@ from typing import Annotated
 
 import typer
 
+from code_veil.ai.adapter import OpenAIAdapter
 from code_veil.analyzer import analyze_path
 from code_veil.models import Severity
 from code_veil.renderers.json import render_json
@@ -52,9 +53,15 @@ def analyze(
     ] = False,
 ) -> None:
     """Analyze a codebase for maintainability illusion signals."""
-    if ai:
-        typer.echo("AI interpretation is not configured in this build.", err=True)
     report = analyze_path(path)
+    if ai:
+        interpretation = OpenAIAdapter().interpret(report)
+        if interpretation is not None:
+            report = report.model_copy(
+                update={"ai_interpretation": interpretation.model_dump(mode="json")}
+            )
+        else:
+            typer.echo("AI interpretation skipped (no client or API key).", err=True)
     if output_format == OutputFormat.JSON:
         content = render_json(report)
     else:
