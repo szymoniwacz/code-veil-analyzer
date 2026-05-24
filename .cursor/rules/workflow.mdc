@@ -1,0 +1,18 @@
+---
+description: Incremental engineering workflow
+alwaysApply: true
+---
+
+# Workflow
+
+Do not build the whole app in one pass.
+
+Each milestone must include:
+
+1. skill routing statement,
+2. scoped implementation,
+3. `mise exec -- ...` checks,
+4. local commit,
+5. short summary.
+
+Use `.ai/skills/commit-strategy/README.md` before every commit.

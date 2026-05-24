@@ -1,0 +1,22 @@
+# Maintainability Rule
+
+This project detects maintainability illusions.
+
+Implementation must avoid creating the same illusions it detects.
+
+Avoid:
+- fake modularity,
+- wrapper inflation,
+- shallow abstractions,
+- dead extension points,
+- repeated naming patterns without purpose,
+- many tiny files with no real boundary,
+- vague managers/services,
+- excessive configuration.
+
+Prefer:
+- small but meaningful modules,
+- explicit data structures,
+- simple deterministic rules,
+- readable tests,
+- stable report contracts.

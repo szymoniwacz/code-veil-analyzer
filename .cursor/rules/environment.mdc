@@ -1,0 +1,28 @@
+---
+description: mise environment rules
+alwaysApply: true
+---
+
+# mise is mandatory
+
+Never use system Python or plain commands.
+
+Forbidden:
+
+- `python ...`
+- `pip ...`
+- `pytest ...`
+- `ruff ...`
+- `mypy ...`
+
+Allowed:
+
+- `mise exec -- python ...`
+- `mise exec -- python -m pip ...`
+- `mise exec -- pytest ...`
+- `mise exec -- ruff check .`
+- `mise exec -- mypy src`
+
+Before environment changes, use:
+
+`.ai/skills/environment-mise/README.md`

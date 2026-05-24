@@ -1,0 +1,61 @@
+---
+description: Code Veil Analyzer project rules
+alwaysApply: true
+---
+
+# Code Veil Analyzer rules
+
+You are working on Code Veil Analyzer, a Python CLI tool for detecting hidden maintainability risk and architectural illusion.
+
+## Core principles
+
+- Deterministic-first analysis.
+- AI is optional and must be validated.
+- The CLI must work without OpenAI.
+- The output must be useful for senior engineering review.
+- Avoid hype, buzzwords, and AI-wrapper architecture.
+
+## Architecture rules
+
+- CLI code should only parse arguments and orchestrate.
+- Analyzer code should produce structured results.
+- Renderers should not compute heuristics.
+- Scoring should be isolated and deterministic.
+- OpenAI integration, if implemented, must live behind an adapter.
+- Schema validation must happen before AI output is accepted.
+
+## Testing rules
+
+After meaningful changes, run:
+
+```bash
+python -m pytest
+python -m ruff check .
+python -m ruff format --check .
+```
+
+Also run at least one real CLI command:
+
+```bash
+python -m code_veil analyze tests/fixtures/clean_project
+python -m code_veil analyze tests/fixtures/illusion_project --format json
+```
+
+## Scope control
+
+Do not add:
+
+- web UI
+- Rails integration
+- Ruby gem
+- database
+- embeddings
+- GitHub App
+- PR comments
+- background jobs
+
+## Commit behavior
+
+Create commits for meaningful milestones.
+Use short commit messages.
+Do not commit broken tests.

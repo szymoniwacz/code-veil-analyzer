@@ -1,0 +1,20 @@
+# Python Style Rule
+
+Use Python 3.12+.
+
+Prefer:
+- dataclasses or Pydantic models where useful,
+- pathlib,
+- explicit types,
+- small pure functions,
+- deterministic tests,
+- argparse or Typer only if justified.
+
+Avoid:
+- heavy frameworks,
+- global mutable state,
+- complex plugin architecture in MVP,
+- implicit filesystem side effects,
+- network calls in tests.
+
+Run formatting and linting with mise-managed ruff.

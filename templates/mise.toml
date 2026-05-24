@@ -1,0 +1,18 @@
+[tools]
+python = "3.12"
+
+[tasks.test]
+run = "python -m pytest"
+
+[tasks.lint]
+run = "ruff check ."
+
+[tasks.format-check]
+run = "ruff format --check ."
+
+[tasks.check]
+run = [
+  "python -m pytest",
+  "ruff check .",
+  "ruff format --check ."
+]

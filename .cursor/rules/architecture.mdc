@@ -1,0 +1,19 @@
+---
+description: Architecture boundaries
+alwaysApply: true
+---
+
+Before changing package structure, module boundaries, CLI contracts, analyzer layers, scoring, or AI boundaries, use:
+
+`.ai/skills/architecture-review/README.md`
+
+Keep layers separate:
+
+- CLI orchestration,
+- scanner,
+- deterministic analyzer,
+- heuristics,
+- scoring,
+- reporting,
+- optional AI,
+- validation.

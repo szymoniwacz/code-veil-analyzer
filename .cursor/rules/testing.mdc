@@ -1,0 +1,14 @@
+---
+description: Testing rules
+alwaysApply: true
+---
+
+Before writing or running tests, use:
+
+`.ai/skills/testing-discipline/README.md`
+
+All checks must use mise:
+
+- `mise exec -- pytest`
+- `mise exec -- ruff check .`
+- `mise exec -- mypy src`
