@@ -185,8 +185,10 @@ Full details for each phase: `prompts/MASTER_IMPLEMENTATION_PROMPT.md`.
 | Situation | Prompt |
 |---|---|
 | empty diff / no files changed | `prompts/RECOVER_FROM_EMPTY_DIFF_PROMPT.md` |
-| interrupted mid-MVP | `prompts/CURSOR_RESUME_PROMPT.md` |
+| interrupted mid-MVP | re-paste this file; inspect `git log`, continue next unfinished phase in `MASTER` |
 | pre-flight pack check | `prompts/VERIFY_PACK_READY_PROMPT.md` |
+
+Do not use removed prompts (`ONE_SHOT`, `START_IMPLEMENTATION`, `EXECUTE_PHASE`, `CURSOR_RESUME`).
 
 ## After Phase 15
 

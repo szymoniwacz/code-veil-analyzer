@@ -2,26 +2,27 @@
 
 This pack generates the Python MVP of **Code Veil Analyzer** in Cursor.
 
-## Start here
+## Which prompt to use
 
-**1. Pre-flight (read-only):** `prompts/VERIFY_PACK_READY_PROMPT.md`
-
-**2. Build the MVP (recommended):** `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md`
-
-Phase definitions and commit messages: `prompts/MASTER_IMPLEMENTATION_PROMPT.md`
-
-## Supporting prompts
-
-| Prompt | When |
+| Goal | Prompt |
 |---|---|
-| `VERIFY_PACK_READY_PROMPT.md` | Before starting — read-only pack audit |
-| `PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` | **Recommended** — full MVP, one phase at a time |
-| `MASTER_IMPLEMENTATION_PROMPT.md` | Phase specs, skills, commit messages (reference) |
-| `CURSOR_RESUME_PROMPT.md` | Continue after interruption |
-| `RECOVER_FROM_EMPTY_DIFF_PROMPT.md` | Empty diff / no-commit failure recovery |
-| `FINAL_SELF_REVIEW_PROMPT.md` | After MVP is complete (read-only review) |
-| `LINKEDIN_POST_GENERATION_PROMPT.md` | After self-review |
-| `ONE_SHOT_CURSOR_PROMPT.md` | Deprecated; redirects to phase-by-phase |
+| Build the MVP | `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` |
+| Verify the pack before building | `prompts/VERIFY_PACK_READY_PROMPT.md` |
+| Cursor changed nothing / empty diff | `prompts/RECOVER_FROM_EMPTY_DIFF_PROMPT.md` |
+| MVP finished — review only | `prompts/FINAL_SELF_REVIEW_PROMPT.md` |
+| Post ideas after self-review | `prompts/LINKEDIN_POST_GENERATION_PROMPT.md` |
+
+## Two roles — do not confuse them
+
+| File | Role |
+|---|---|
+| `prompts/MASTER_IMPLEMENTATION_PROMPT.md` | **Specification** — phases, skills, files, commit messages, success criteria |
+| `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` | **Execution entrypoint** — paste this to build the MVP |
+
+- **Do not paste `MASTER_IMPLEMENTATION_PROMPT.md` directly** unless debugging phase content.
+- **Do not use old one-shot prompts** (`ONE_SHOT_CURSOR_PROMPT`, `START_IMPLEMENTATION`, `EXECUTE_PHASE`, `CURSOR_RESUME`) — removed; use phase-by-phase instead.
+
+Interrupted mid-build? Inspect `git log`, find the next unfinished phase in `MASTER`, then paste `PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` again.
 
 ## Core rules
 

@@ -29,4 +29,4 @@ Each phase lists skills, mise checks, and a local commit.
 - richer evidence linking,
 - calibration against real-world repos.
 
-Use `prompts/CURSOR_RESUME_PROMPT.md` if generation stops mid-roadmap.
+Re-paste `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` if generation stops mid-roadmap.

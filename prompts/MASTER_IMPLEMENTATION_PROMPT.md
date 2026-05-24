@@ -764,6 +764,8 @@ After implementation, optional follow-ups (separate prompts):
 - `prompts/FINAL_SELF_REVIEW_PROMPT.md`
 - `prompts/LINKEDIN_POST_GENERATION_PROMPT.md`
 
-Recommended build entry: `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md`
-Pre-flight check: `prompts/VERIFY_PACK_READY_PROMPT.md`
+**Execution entrypoint:** `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` — do not paste this MASTER file directly unless debugging.
+
+Pre-flight: `prompts/VERIFY_PACK_READY_PROMPT.md`
 Recovery: `prompts/RECOVER_FROM_EMPTY_DIFF_PROMPT.md`
+Post-MVP: `prompts/FINAL_SELF_REVIEW_PROMPT.md`

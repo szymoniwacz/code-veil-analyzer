@@ -111,7 +111,7 @@ Return:
 - files changed,
 - commit hash and message,
 - check results,
-- instruction to resume with `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` or `prompts/CURSOR_RESUME_PROMPT.md`.
+- instruction to resume with `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md`.
 
 ## Rules reminder
 

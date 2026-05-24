@@ -32,15 +32,12 @@ Complete file index for the AI execution pack.
 
 ## Prompts
 
-- `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` (recommended build entry)
+- `prompts/MASTER_IMPLEMENTATION_PROMPT.md` (specification)
+- `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` (build entrypoint)
 - `prompts/VERIFY_PACK_READY_PROMPT.md` (pre-flight audit)
-- `prompts/MASTER_IMPLEMENTATION_PROMPT.md` (phase specs)
-- `prompts/RECOVER_FROM_EMPTY_DIFF_PROMPT.md`
-- `prompts/CURSOR_RESUME_PROMPT.md`
-- `prompts/FINAL_SELF_REVIEW_PROMPT.md`
-- `prompts/LINKEDIN_POST_GENERATION_PROMPT.md`
-- `prompts/ONE_SHOT_CURSOR_PROMPT.md` (deprecated redirect)
-- `prompts/README_REWRITE_GUARD_PROMPT.md`
+- `prompts/RECOVER_FROM_EMPTY_DIFF_PROMPT.md` (empty-diff recovery)
+- `prompts/FINAL_SELF_REVIEW_PROMPT.md` (post-MVP review)
+- `prompts/LINKEDIN_POST_GENERATION_PROMPT.md` (optional)
 
 ## Schemas (canonical)
 

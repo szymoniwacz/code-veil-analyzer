@@ -29,7 +29,6 @@ Verify these files exist and are non-empty:
 - `mise.toml`
 - `prompts/MASTER_IMPLEMENTATION_PROMPT.md`
 - `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md`
-- `prompts/CURSOR_RESUME_PROMPT.md`
 - `prompts/RECOVER_FROM_EMPTY_DIFF_PROMPT.md`
 - `prompts/FINAL_SELF_REVIEW_PROMPT.md`
 - `.cursor/rules/skill-routing.mdc`
@@ -138,12 +137,16 @@ Verify:
 
 ## 10. Orchestration prompts
 
-Verify:
+Verify only these six prompts exist (no duplicate execution entrypoints):
 
-- `PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` is the recommended build entry,
-- `RECOVER_FROM_EMPTY_DIFF_PROMPT.md` handles empty-diff failure,
-- `VERIFY_PACK_READY_PROMPT.md` (this file) is the pre-flight check,
-- `ONE_SHOT_CURSOR_PROMPT.md` redirects away from single-pass generation.
+- `MASTER_IMPLEMENTATION_PROMPT.md` — specification only,
+- `PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` — build entrypoint,
+- `VERIFY_PACK_READY_PROMPT.md` — pre-flight check,
+- `RECOVER_FROM_EMPTY_DIFF_PROMPT.md` — empty-diff recovery,
+- `FINAL_SELF_REVIEW_PROMPT.md` — post-MVP review,
+- `LINKEDIN_POST_GENERATION_PROMPT.md` — optional post ideas.
+
+Verify removed prompts are absent: `ONE_SHOT_CURSOR_PROMPT.md`, `START_IMPLEMENTATION_PROMPT.md`, `CURSOR_RESUME_PROMPT.md`, `EXECUTE_PHASE_PROMPT.md`, `README_REWRITE_GUARD_PROMPT.md`.
 
 ## Commands for verification (read-only)
 
