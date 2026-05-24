@@ -36,7 +36,7 @@
 
 ## Could have
 
-- optional OpenAI interpretation using `--ai`
+- optional OpenAI interpretation using `--ai` (disabled by default)
 - validated AI response schema
 - graceful error if `OPENAI_API_KEY` is missing
 

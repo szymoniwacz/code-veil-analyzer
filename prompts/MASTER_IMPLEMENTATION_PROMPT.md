@@ -231,6 +231,7 @@ mise exec -- python -V
 ```
 
 **Commit:** none
+**Phase gate:** Read-only — no commit required; commit verification N/A.
 
 **Success criteria:** License exists; execution pack files are present; mise Python works.
 
@@ -266,6 +267,7 @@ mise exec -- python -c "import code_veil; print(code_veil.__version__)"
 ```
 
 **Commit message:** `Bootstrap Python package structure`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** Editable install works; package imports; version constant exists.
 
@@ -299,6 +301,7 @@ mise exec -- pytest tests/test_cli.py -q
 ```
 
 **Commit message:** `Add CLI skeleton with analyze command`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** Help works via `mise exec -- code-veil --help` and `mise exec -- python -m code_veil --help`; basic CLI test passes.
 
@@ -332,6 +335,7 @@ mise exec -- ruff check .
 ```
 
 **Commit message:** `Add repository scanner with ignore rules`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** Scanner skips `.git`, `.venv`, `node_modules`, binaries; returns file summaries.
 
@@ -365,6 +369,7 @@ mise exec -- mypy src
 ```
 
 **Commit message:** `Add report models and analyzer orchestration`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** Report model fields match schema; analyzer wires scanner to empty findings list.
 
@@ -404,6 +409,7 @@ mise exec -- mypy src
 ```
 
 **Commit message:** `Add maintainability illusion heuristics`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** Each heuristic returns findings with category, severity, confidence, message, evidence (path + detail).
 
@@ -436,6 +442,7 @@ mise exec -- pytest tests/test_scoring.py -q
 ```
 
 **Commit message:** `Add deterministic risk scoring`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** Score capped at 100; labels follow thresholds in `context/foundation/scoring.md`; tests cover cap and thresholds.
 
@@ -469,6 +476,7 @@ mise exec -- code-veil analyze tests/fixtures/clean_project --format json
 ```
 
 **Commit message:** `Add text and JSON report renderers`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** Text output is readable; JSON matches report model; `--output` writes file.
 
@@ -500,6 +508,7 @@ mise exec -- pytest tests/test_json_output.py -q
 ```
 
 **Commit message:** `Validate analysis report against JSON schema`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** Generated JSON validates against schema; invalid model changes fail tests.
 
@@ -536,6 +545,7 @@ mise exec -- code-veil analyze tests/fixtures/illusion_project --format json
 ```
 
 **Commit message:** `Add fixtures and core test suite`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** All tests pass; clean fixture is low risk; illusion fixture is medium or high risk; each heuristic has positive fixture coverage.
 
@@ -572,6 +582,7 @@ mise exec -- pytest -q -k ai
 ```
 
 **Commit message:** `Add optional OpenAI interpretation adapter`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** Without API key, deterministic report still works; `--ai` adds interpretation only when configured; score/label/findings unchanged.
 
@@ -604,6 +615,7 @@ mise exec -- pytest -q -k "ai or openai"
 ```
 
 **Commit message:** `Validate OpenAI interpretation responses`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** Invalid JSON rejected; tests use fake client only; no real API calls in tests.
 
@@ -635,6 +647,7 @@ mise exec -- code-veil analyze tests/fixtures/clean_project
 ```
 
 **Commit message:** `Document CLI usage and analysis workflow`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** README covers purpose, usage, examples, limitations, development commands; all commands use mise.
 
@@ -672,6 +685,7 @@ mise exec -- code-veil analyze . --format json --output reports/self-analysis.js
 ```
 
 **Commit message:** `Add CI workflow and final quality checks`
+**Phase gate and commit verification:** Required — run strict commit checklist above; stop on empty diff, failed checks, or failed commit; verify `git log --oneline -1` before next phase.
 
 **Success criteria:** All checks pass; CI uses mise or equivalent pinned Python 3.12; self-analysis produces valid JSON.
 
@@ -694,11 +708,17 @@ Write: `Using skills: safe-refactor`
 **Commands:**
 
 ```bash
+mise exec -- pytest
+mise exec -- ruff check .
+mise exec -- ruff format --check .
+mise exec -- mypy src
+mise exec -- code-veil --help
 git log --oneline
 git status
 ```
 
 **Commit:** none unless fixing a failing check found in this phase
+**Phase gate and commit verification:** Read-only summary — commit only if fixing a failing check; verify `git log --oneline -1` if commit created.
 
 **Success criteria:** Working MVP; natural commit history; no unpushed requirement violated.
 

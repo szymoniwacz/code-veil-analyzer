@@ -84,7 +84,9 @@ Before each phase or milestone:
 | OpenAI adapter/validation | `.ai/skills/openai-validation/README.md` |
 | refactoring/polish | `.ai/skills/safe-refactor/README.md` |
 
-Canonical entry prompt: `prompts/MASTER_IMPLEMENTATION_PROMPT.md`
+Canonical entry prompt: `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md`
+
+Phase specs and commit messages: `prompts/MASTER_IMPLEMENTATION_PROMPT.md`
 
 Canonical schemas: `schemas/analysis-report.schema.json`, `schemas/openai-response.schema.json`
 

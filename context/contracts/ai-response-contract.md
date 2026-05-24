@@ -5,7 +5,7 @@ The deterministic report is the source of truth.
 
 Canonical schema: `schemas/openai-response.schema.json`
 
-Activate only with `--ai`.
+Activate only with `--ai` (disabled by default).
 Without `OPENAI_API_KEY`, deterministic analysis must still succeed.
 
 ## Required JSON shape

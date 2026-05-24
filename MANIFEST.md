@@ -27,11 +27,15 @@ Complete file index for the AI execution pack.
 - `.cursor/rules/reporting.mdc`
 - `.cursor/rules/skill-routing.mdc`
 - `.cursor/rules/testing.mdc`
+- `.cursor/rules/phase-gates.mdc`
 - `.cursor/rules/workflow.mdc`
 
 ## Prompts
 
-- `prompts/MASTER_IMPLEMENTATION_PROMPT.md` (canonical entry)
+- `prompts/PHASE_BY_PHASE_IMPLEMENTATION_PROMPT.md` (recommended build entry)
+- `prompts/VERIFY_PACK_READY_PROMPT.md` (pre-flight audit)
+- `prompts/MASTER_IMPLEMENTATION_PROMPT.md` (phase specs)
+- `prompts/RECOVER_FROM_EMPTY_DIFF_PROMPT.md`
 - `prompts/CURSOR_RESUME_PROMPT.md`
 - `prompts/FINAL_SELF_REVIEW_PROMPT.md`
 - `prompts/LINKEDIN_POST_GENERATION_PROMPT.md`
