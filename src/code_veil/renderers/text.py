@@ -13,14 +13,18 @@ def render_text(report: AnalysisReport, min_severity: Severity | None = None) ->
     buffer = StringIO()
     console = Console(file=buffer, force_terminal=False, width=100)
     findings = _filter_findings(report.findings, min_severity)
+    summary = report.summary
 
     console.print(f"[bold]Code Veil Analysis[/bold] — {report.analyzed_path}")
     console.print(f"Risk score: {report.risk_score} ({report.risk_label})")
     console.print(
-        f"Files analyzed: {report.summary.files_analyzed} | "
-        f"skipped: {report.summary.files_skipped} | "
+        f"Files analyzed: {summary.files_analyzed} | "
+        f"skipped: {summary.files_skipped} "
+        f"({summary.excluded_paths_count} categories) | "
         f"findings: {len(findings)}"
     )
+    if summary.exclusion_summary:
+        console.print(f"Excluded summary: {_format_exclusion_summary(summary.exclusion_summary)}")
     console.print()
     if not findings:
         console.print("No findings at the selected severity threshold.")
@@ -33,6 +37,17 @@ def render_text(report: AnalysisReport, min_severity: Severity | None = None) ->
             console.print(f"  - {item.path}: {item.detail}")
         console.print()
     return buffer.getvalue()
+
+
+def _format_exclusion_summary(exclusion_summary: dict[str, int]) -> str:
+    parts = [
+        f"{bucket}: {count}"
+        for bucket, count in sorted(
+            exclusion_summary.items(),
+            key=lambda item: (-item[1], item[0]),
+        )
+    ]
+    return ", ".join(parts[:10])
 
 
 def _filter_findings(findings: list[Finding], min_severity: Severity | None) -> list[Finding]:

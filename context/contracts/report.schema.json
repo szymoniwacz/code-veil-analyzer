@@ -19,11 +19,22 @@
     "analyzed_path": { "type": "string" },
     "summary": {
       "type": "object",
-      "required": ["files_analyzed", "files_skipped", "findings_count"],
+      "required": [
+        "files_analyzed",
+        "files_skipped",
+        "findings_count",
+        "excluded_paths_count",
+        "exclusion_summary"
+      ],
       "properties": {
         "files_analyzed": { "type": "integer", "minimum": 0 },
         "files_skipped": { "type": "integer", "minimum": 0 },
-        "findings_count": { "type": "integer", "minimum": 0 }
+        "findings_count": { "type": "integer", "minimum": 0 },
+        "excluded_paths_count": { "type": "integer", "minimum": 0 },
+        "exclusion_summary": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        }
       },
       "additionalProperties": false
     },

@@ -6,7 +6,13 @@ from code_veil.models import AnalysisReport, Finding, FindingCategory, ReportSum
 def test_report_model_fields() -> None:
     report = AnalysisReport(
         analyzed_path="/tmp/project",
-        summary=ReportSummary(files_analyzed=1, files_skipped=0, findings_count=0),
+        summary=ReportSummary(
+            files_analyzed=1,
+            files_skipped=0,
+            findings_count=0,
+            excluded_paths_count=0,
+            exclusion_summary={},
+        ),
         risk_score=0,
         risk_label="low",
         findings=[],

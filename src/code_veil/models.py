@@ -42,6 +42,8 @@ class ReportSummary(BaseModel):
     files_analyzed: int = Field(ge=0)
     files_skipped: int = Field(ge=0)
     findings_count: int = Field(ge=0)
+    excluded_paths_count: int = Field(ge=0)
+    exclusion_summary: dict[str, int] = Field(default_factory=dict)
 
 
 RiskLabel = Literal["low", "medium", "high"]

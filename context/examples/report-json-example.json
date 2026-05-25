@@ -5,7 +5,12 @@
   "summary": {
     "files_analyzed": 12,
     "files_skipped": 3,
-    "findings_count": 2
+    "findings_count": 2,
+    "excluded_paths_count": 2,
+    "exclusion_summary": {
+      "__pycache__": 2,
+      "unsupported_extension": 1
+    }
   },
   "risk_score": 58,
   "risk_label": "medium",

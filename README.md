@@ -27,9 +27,12 @@ mise exec -- code-veil analyze PATH --format text
 mise exec -- code-veil analyze PATH --format json
 mise exec -- code-veil analyze PATH --output report.json
 mise exec -- code-veil analyze PATH --min-severity medium
+mise exec -- code-veil analyze PATH --include-fixtures
 mise exec -- code-veil analyze PATH --ai
 mise exec -- python -m code_veil analyze PATH
 ```
+
+Repository-level scans exclude `tests/fixtures/**` by default so self-analysis is not inflated by test data. Use `--include-fixtures` to analyze fixtures as part of a repo scan. Direct analysis of a fixture path still works.
 
 ## Optional AI interpretation
 

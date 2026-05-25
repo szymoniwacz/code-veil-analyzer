@@ -51,9 +51,16 @@ def analyze(
         bool,
         typer.Option("--ai", help="Request optional OpenAI interpretation."),
     ] = False,
+    include_fixtures: Annotated[
+        bool,
+        typer.Option(
+            "--include-fixtures",
+            help="Include tests/fixtures when analyzing a repository root.",
+        ),
+    ] = False,
 ) -> None:
     """Analyze a codebase for maintainability illusion signals."""
-    report = analyze_path(path)
+    report = analyze_path(path, include_fixtures=include_fixtures)
     if ai:
         interpretation = OpenAIAdapter().interpret(report)
         if interpretation is not None:
